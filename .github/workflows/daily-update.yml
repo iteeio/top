@@ -1,0 +1,40 @@
+name: Daily GitHub Trending Update
+
+on:
+  schedule:
+    # Chạy tự động mỗi ngày lúc 00:30 UTC (07:30 sáng giờ Việt Nam)
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch Top 20 & Summarize with Gemini
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: npm run fetch:news
+
+      - name: Commit & Push updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/
+          if git diff --staged --quiet; then
+            echo "Không có thay đổi mới."
+          else
+            git commit -m "chore(news): cập nhật Top 20 GitHub ngày $(date -u +'%Y-%m-%d')"
+            git push
+          fi
