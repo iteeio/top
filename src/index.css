@@ -260,6 +260,13 @@ select {
   font-size: 0.84rem;
 }
 
+.user-name {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .user-avatar {
   width: 26px;
   height: 26px;
@@ -854,7 +861,7 @@ select {
   text-decoration: underline;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .main-nav {
     display: none;
   }

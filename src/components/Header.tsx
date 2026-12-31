@@ -91,7 +91,9 @@ export function Header({
                     referrerPolicy="no-referrer"
                   />
                 )}
-                <span className="user-name">{user.displayName || user.email || 'Tài khoản'}</span>
+                <span className="user-name">
+                  {user.displayName || (user.email ? user.email.split('@')[0] : 'Tài khoản')}
+                </span>
               </div>
               <button
                 type="button"
