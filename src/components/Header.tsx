@@ -1,4 +1,5 @@
-import { Bookmark, LogIn, LogOut } from 'lucide-react';
+import { useState } from 'react';
+import { Bookmark, LogIn, LogOut, Menu, X } from 'lucide-react';
 import type { User } from 'firebase/auth';
 
 interface HeaderProps {
@@ -27,6 +28,13 @@ export function Header({
   onOpenAuth,
   onLogout,
 }: HeaderProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  function handleNav(route: string) {
+    setMobileMenuOpen(false);
+    onNavigate(route);
+  }
+
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -34,7 +42,7 @@ export function Header({
           <button
             type="button"
             className="brand brand-btn"
-            onClick={() => onNavigate('#/')}
+            onClick={() => handleNav('#/')}
           >
             <span className="brand-mark">GP</span>
             <span>GitHub Pulse</span>
@@ -51,7 +59,7 @@ export function Header({
                   key={item.route}
                   type="button"
                   className={`nav-link ${active ? 'active' : ''}`}
-                  onClick={() => onNavigate(item.route)}
+                  onClick={() => handleNav(item.route)}
                 >
                   {item.label}
                 </button>
@@ -63,12 +71,13 @@ export function Header({
         <div className="header-actions">
           <button
             type="button"
-            className={`btn ${currentRoute === '#/saved' ? 'bookmark-active' : ''}`}
-            onClick={() => onNavigate('#/saved')}
+            className={`btn btn-saved ${currentRoute === '#/saved' ? 'bookmark-active' : ''}`}
+            onClick={() => handleNav('#/saved')}
             title="Xem danh sách dự án đã lưu"
           >
             <Bookmark size={15} />
-            <span>Đã lưu ({bookmarkCount})</span>
+            <span className="saved-label">Đã lưu</span>
+            {bookmarkCount > 0 && <span className="saved-badge">{bookmarkCount}</span>}
           </button>
 
           {user ? (
@@ -100,8 +109,41 @@ export function Header({
               <span>Đăng nhập</span>
             </button>
           )}
+
+          <button
+            type="button"
+            className="btn btn-icon mobile-menu-btn"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
         </div>
       </div>
+
+      {mobileMenuOpen && (
+        <nav className="mobile-nav" aria-label="Điều hướng di động">
+          <div className="container mobile-nav-inner">
+            {NAV_ITEMS.map((item) => {
+              const active =
+                item.route === '#/'
+                  ? currentRoute === '#/' || currentRoute === ''
+                  : currentRoute === item.route;
+              return (
+                <button
+                  key={item.route}
+                  type="button"
+                  className={`mobile-nav-link ${active ? 'active' : ''}`}
+                  onClick={() => handleNav(item.route)}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
