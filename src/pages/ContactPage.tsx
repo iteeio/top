@@ -30,7 +30,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
           </p>
           <a
             className="btn"
-            href="https://github.com/iteeio/github-trending-news"
+            href="https://github.com/iteeio/top"
             target="_blank"
             rel="noreferrer"
           >
@@ -46,7 +46,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
           </p>
           <a
             className="btn"
-            href="https://github.com/iteeio/github-trending-news/issues"
+            href="https://github.com/iteeio/top/issues"
             target="_blank"
             rel="noreferrer"
           >

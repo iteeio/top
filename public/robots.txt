@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iteeio.github.io/github-trending-news/sitemap.xml
+Sitemap: https://iteeio.github.io/top/sitemap.xml
