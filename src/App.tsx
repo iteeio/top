@@ -22,6 +22,46 @@ function getCurrentHashRoute(): string {
   return hash;
 }
 
+const ROUTE_SEO: Record<string, { title: string; description: string }> = {
+  '#/': {
+    title: 'GitHub Pulse — Tin tức & Bảng xếp hạng Top 20 App GitHub mỗi ngày',
+    description:
+      'Tổng hợp tự động mỗi ngày Top 20 dự án mã nguồn mở nhiều sao nhất trên GitHub theo Ngày, Tuần, Tháng và Năm.',
+  },
+  '#/top/daily': {
+    title: 'Top 20 GitHub Ngày — GitHub Pulse',
+    description: 'Bảng xếp hạng 20 dự án mới nổi nhiều sao nhất trên GitHub trong 24 giờ qua.',
+  },
+  '#/top/weekly': {
+    title: 'Top 20 GitHub Tuần — GitHub Pulse',
+    description: 'Bảng xếp hạng 20 dự án mã nguồn mở tăng trưởng sao tốt nhất trên GitHub trong 7 ngày qua.',
+  },
+  '#/top/monthly': {
+    title: 'Top 20 GitHub Tháng — GitHub Pulse',
+    description: 'Bảng xếp hạng 20 dự án nổi bật nhất trên GitHub trong 30 ngày gần nhất.',
+  },
+  '#/top/yearly': {
+    title: 'Top 20 GitHub Năm — GitHub Pulse',
+    description: 'Bảng xếp hạng 20 dự án mã nguồn mở có lượng sao cao nhất trên GitHub trong 12 tháng qua.',
+  },
+  '#/saved': {
+    title: 'Dự án đã lưu — GitHub Pulse',
+    description: 'Danh sách các repository GitHub bạn đã đánh dấu để theo dõi nhanh.',
+  },
+  '#/about': {
+    title: 'Giới thiệu — GitHub Pulse',
+    description: 'Tìm hiểu cách GitHub Pulse tự động rà soát và xếp hạng Top 20 dự án GitHub mỗi ngày.',
+  },
+  '#/privacy': {
+    title: 'Chính sách bảo mật — GitHub Pulse',
+    description: 'Chính sách bảo mật thông tin đăng nhập Google/GitHub và dữ liệu người dùng trên GitHub Pulse.',
+  },
+  '#/contact': {
+    title: 'Liên hệ & Đóng góp — GitHub Pulse',
+    description: 'Đóng góp mã nguồn, báo lỗi và đề xuất tính năng cho dự án mã nguồn mở GitHub Pulse.',
+  },
+};
+
 export default function App() {
   const [route, setRoute] = useState<string>(getCurrentHashRoute);
   const [user, setUser] = useState<User | null>(null);
@@ -42,6 +82,15 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    const seo = ROUTE_SEO[route] || ROUTE_SEO['#/'];
+    document.title = seo.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', seo.description);
+    }
+  }, [route]);
 
   useEffect(() => {
     return subscribeAuth((nextUser) => setUser(nextUser));
